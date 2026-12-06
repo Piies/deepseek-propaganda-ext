@@ -1,0 +1,74 @@
+{
+  "name": "deepseek-propaganda",
+  "displayName": "deepseek-propaganda",
+  "description": "deepseek propaganda",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "deepseekPropaganda.player",
+          "name": "Deepseek Propaganda"
+        }
+      ]
+    },
+    "commands": [
+      { "command": "deepseekPropaganda.open", "title": "Open Clip", "category": "Deepseek Propaganda" },
+      { "command": "deepseekPropaganda.next", "title": "Next Clip", "category": "Deepseek Propaganda" },
+      { "command": "deepseekPropaganda.refresh", "title": "Refresh Playlist", "category": "Deepseek Propaganda" },
+      { "command": "deepseekPropaganda.openFolder", "title": "Reveal Clips Folder", "category": "Deepseek Propaganda" }
+    ],
+    "configuration": {
+      "title": "Deepseek Propaganda",
+      "properties": {
+        "deepseekPropaganda.mode": {
+          "type": "string",
+          "enum": ["loop", "shuffle", "repeat-one"],
+          "default": "loop",
+          "description": "loop: play all in order and repeat. shuffle: random order. repeat-one: loop the current video."
+        },
+        "deepseekPropaganda.muted": {
+          "type": "boolean",
+          "default": false,
+          "description": "Start videos muted."
+        },
+        "deepseekPropaganda.videosFolder": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to the folder of videos. Leave empty to use the extension's own 'videos' folder."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.146.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
